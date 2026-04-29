@@ -4602,53 +4602,19 @@ int ReturnScale_7490(CString io)
 	return 0;//通道错误
 }
 #define ERROR_LIMIT		0.1
-bool CCOMMDlg::caculateADC(int adc)
+bool CCOMMDlg::caculateADC_Helper(int adc, CString& strSend, CString& strAdc, BYTE currentTestId)
 {
 	double  tem;
-	bool connect = true;
-//	MYSQL_RES *result;
-//	MYSQL_ROW row;
+	tem = (float)adc * 5 /4096;
+	CString strIO;
+	strIO = strSend.Mid(6,strSend.GetLength()-6);
+	strIO = strIO.Mid(strIO.Find("64")+3,1);
+    strIO.MakeUpper();
 	
-	tem = (float)adc * 5 /4096;//采样的电压，待转换。
-	//解析通道
-	CString strIO,sql;
-	strIO = m_strSend.Mid(6,m_strSend.GetLength()-6);   //跳过 测试id (测试id 64 和电压检测项64重复);
-	strIO = strIO.Mid(strIO.Find("64")+3,1); //0-F:测试通道
-    strIO.MakeUpper();//全部转成大写，防止大小写不一致
-	
-	tem = tem*ReturnScale_7490(strIO);//计算实际电压
-	m_7490Adc.Format("%1.3f",tem);//记录每一次7490采样的实际电压。写入数据库
-//	if(tem > 0)
-	//	return true;
-	//必须访问数据库
-//	return true;//boardItem1.judgeVoltage(idmapbuf.findName(testId),tem);
-	//read configuration from database
-/*	sql.Format("select now(); ");
-	if(mysql_real_query(&mysql,sql,(UINT)strlen(sql))!=0)
-	{ 
-		connect = false;
-	}
-	if(!(result=mysql_use_result(&mysql)))
-	{ 
-		connect = false;
-	}
-	while(row=mysql_fetch_row(result))  
-	{
-	}
+	tem = tem*ReturnScale_7490(strIO);
+	strAdc.Format("%1.3f",tem);
 
-	//
-	if(connect)//judge whether database connect well
-	{
-		if(boardItem1.whetherVoltageHasSetType(idmapbuf.findName(testId)))  // whether does this id set voltage range,if not then let the below code to handle with.
-			return boardItem1.judgeVoltage(idmapbuf.findName(testId),tem);
-	}
-	*/
-	//scart handle
-	//testid scart_rgb 1v-3.5v,  0x77
-	//		 scart_cvbs 0-0.5v ,  0x76
-	//		 scart_43  9v-13v     0x78
-	//		 scart_169  4.5-7v    0x79
-	switch(testId)
+	switch(currentTestId)
 	{
 	case 0x25://5 12V
 		if(	m_checkBoard3.GetCheck() == 1)
@@ -4663,6 +4629,12 @@ bool CCOMMDlg::caculateADC(int adc)
 					ShowInfo("12V屏电压错误");
 				return false;
 			}
+
+bool CCOMMDlg::caculateADC(int adc)
+{
+	return caculateADC_Helper(adc, m_strSend, m_7490Adc, testId);
+}
+
 		}
 		else
 		{//5.5 4.8
@@ -4705,65 +4677,8 @@ bool CCOMMDlg::caculateADC(int adc)
 
 bool CCOMMDlg::caculateADC2(int adc)
 {
-	double  tem;
-	bool connect = true;
-//	MYSQL_RES *result;
-//	MYSQL_ROW row;
-	
-	tem = (float)adc * 5 /4096;//采样的电压，待转换。
-	//解析通道
-	CString strIO,sql;
-	strIO = m_strSend2.Mid(6,m_strSend2.GetLength()-6);   //跳过 测试id (测试id 64 和电压检测项64重复);
-	strIO = strIO.Mid(strIO.Find("64")+3,1); //0-F:测试通道
-    strIO.MakeUpper();//全部转成大写，防止大小写不一致
-	
-	tem = tem*ReturnScale_7490(strIO);//计算实际电压
-	m_7490Adc2.Format("%1.3f",tem);//记录每一次7490采样的实际电压。写入数据库
-//	if(tem > 0)
-	//	return true;
-	//必须访问数据库
-//	return true;//boardItem1.judgeVoltage(idmapbuf.findName(testId),tem);
-	//read configuration from database
-/*	sql.Format("select now(); ");
-	if(mysql_real_query(&mysql,sql,(UINT)strlen(sql))!=0)
-	{ 
-		connect = false;
-	}
-	if(!(result=mysql_use_result(&mysql)))
-	{ 
-		connect = false;
-	}
-	while(row=mysql_fetch_row(result))  
-	{
-	}
-
-	//
-	if(connect)//judge whether database connect well
-	{
-		if(boardItem1.whetherVoltageHasSetType(idmapbuf.findName(testId)))  // whether does this id set voltage range,if not then let the below code to handle with.
-			return boardItem1.judgeVoltage(idmapbuf.findName(testId),tem);
-	}
-	*/
-	//scart handle
-	//testid scart_rgb 1v-3.5v,  0x77
-	//		 scart_cvbs 0-0.5v ,  0x76
-	//		 scart_43  9v-13v     0x78
-	//		 scart_169  4.5-7v    0x79
-	switch(testId2)
-	{
-	case 0x25://5 12V
-		if(	m_checkBoard3.GetCheck() == 1)
-		{
-			if(tem <= atof(voltage_top) && tem >=atof(voltage_bottom))
-			{
-				return true;
-			}
-			else
-			{
-				if(m_Log.GetCheck() == 1)
-					ShowInfo("12V屏电压错误");
-				return false;
-			}
+	return caculateADC_Helper(adc, m_strSend2, m_7490Adc2, testId2);
+}
 		}
 		else
 		{
@@ -13846,4 +13761,5 @@ void CCOMMDlg::PrintLog(CString cstrMessage, BOOL bLeft)
 		fclose(fp);
 	}
 }
+
 

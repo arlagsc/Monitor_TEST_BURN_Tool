@@ -69,6 +69,7 @@ public:
 	void showFaild(int nNum);
 	bool caculateADC(int adc);
 	bool caculateADC2(int adc);
+	bool caculateADC_Helper(int adc, CString& strSend, CString& strAdc, BYTE currentTestId);
 	bool ProcessError();
 	bool ProcessError2();
 	BOOL InitComm2();
@@ -81,25 +82,25 @@ public:
 	void ClearEdit();
 	void StopSend();
 	void StopSend2();
-	void InitEditFont();  //³õÊ¼»¯Edit×ÖÌå
+	void InitEditFont();  //åˆå§‹åŒ–Editå­—ä½“
 	void WriteConfig();
-	void ReadConfig();  //¶ÁÅäÖÃÎÄ¼ş
+	void ReadConfig();  //è¯»é…ç½®æ–‡ä»¶
 	void InitData();
-	//int GetSuccessSum();  //È¡²âÊÔ³É¹¦µÄ°åÊıÄ¿
-	void EndTest();  //½áÊø²âÊÔ
-	void ShowInfo(CString strInfo, int nNum = -1);  //ÏÔÊ¾ĞÅÏ¢£¬strInfo£ºĞÅÏ¢£¬nNum£º°åºÅ
-	void ScrollEditText(int nID);  //¹ö¶¯EditÎÄ±¾
+	//int GetSuccessSum();  //å–æµ‹è¯•æˆåŠŸçš„æ¿æ•°ç›®
+	void EndTest();  //ç»“æŸæµ‹è¯•
+	void ShowInfo(CString strInfo, int nNum = -1);  //æ˜¾ç¤ºä¿¡æ¯ï¼ŒstrInfoï¼šä¿¡æ¯ï¼ŒnNumï¼šæ¿å·
+	void ScrollEditText(int nID);  //æ»šåŠ¨Editæ–‡æœ¬
 	void EnableEdit(BOOL bFlag);
 	void CloseDataBase();
 	BOOL WriteDB(CString strErrCode);
-	CString FetchData(char cStartMark, char cEndMark);  //È¡µÃÖ¸¶¨±êÊ¶µÄÊı¾İ
+	CString FetchData(char cStartMark, char cEndMark);  //å–å¾—æŒ‡å®šæ ‡è¯†çš„æ•°æ®
 	void SendBoard(CString content="");
 	void SendBoard2(CString content="");
-	BOOL ReadFile1(CString sFileName); //´ÓÎÄ¼şÖĞ¶ÁÈ¡×ÜÊı¾İÖÁm_sendData
+	BOOL ReadFile1(CString sFileName); //ä»æ–‡ä»¶ä¸­è¯»å–æ€»æ•°æ®è‡³m_sendData
 	void AutoSend();
-	void SendData(CString sData);//·¢ËÍÊı¾İµ½´®¿Ú(Êı¾İ×îÖÕµÄ³ö¿Ú), sData:´ı·¢ËÍµÄÊı¾İ
-	void SendData2(CString sData);//·¢ËÍÊı¾İµ½´®¿Ú(Êı¾İ×îÖÕµÄ³ö¿Ú), sData:´ı·¢ËÍµÄÊı¾İ
-	void SendRightTestData(CString sData);//ÏÔÊ¾Æ÷´®¿ÚÍ¨Ñ¶£¬·¢ËÍ²âÊÔ¶Ë¿ÚÊı¾İ
+	void SendData(CString sData);//å‘é€æ•°æ®åˆ°ä¸²å£(æ•°æ®æœ€ç»ˆçš„å‡ºå£), sData:å¾…å‘é€çš„æ•°æ®
+	void SendData2(CString sData);//å‘é€æ•°æ®åˆ°ä¸²å£(æ•°æ®æœ€ç»ˆçš„å‡ºå£), sData:å¾…å‘é€çš„æ•°æ®
+	void SendRightTestData(CString sData);//æ˜¾ç¤ºå™¨ä¸²å£é€šè®¯ï¼Œå‘é€æµ‹è¯•ç«¯å£æ•°æ®
 	void SendLeftTestData(CString sData);
 	void SendStopData(CString sData);
 	void SendStopData2(CString sData);
@@ -109,7 +110,7 @@ public:
 	CString ConvertStr(BYTE data);
 	BYTE ConvertByte(CString data);
 	BOOL InitComm();
-	CCOMMDlg(CWnd* pParent = NULL);	// standard constructor  ±ê×¼¹¹Ôìº¯Êı
+	CCOMMDlg(CWnd* pParent = NULL);	// standard constructor  æ ‡å‡†æ„é€ å‡½æ•°
 	void Send_ReadSN_Command(CString sData);
 	void CCOMMDlg::SendComData(CString str,CString board);
 
@@ -118,7 +119,7 @@ public:
 	UINT m_CurTimer;
 	CFont m_fontTime;
 	//****db*****************
-/*	MYSQL mysql;    //Êı¾İ¿âÁ¬½Ó¾ä±ú
+/*	MYSQL mysql;    //æ•°æ®åº“è¿æ¥å¥æŸ„
 	MYSQL_RES *result;
 	MYSQL_FIELD *field;
 	MYSQL_ROW row;
@@ -156,21 +157,21 @@ public:
 	BOOL	m_bHex;
 	BOOL	m_bDebug;
 
-	CMSComm	m_Comm3;//com3 É¨Ãè1
+	CMSComm	m_Comm3;//com3 æ‰«æ1
 	CString	m_port3;
 	CString	m_baud3;
 	CString m_strSNData;
 
-	CMSComm	m_Comm4;//com4 É¨Ãè2
+	CMSComm	m_Comm4;//com4 æ‰«æ2
 	CString	m_port4;
 	CString	m_baud4;
 	CString m_strSNData2;
 
-	CMSComm	m_Comm5;//com4 É¨Ãè2
+	CMSComm	m_Comm5;//com4 æ‰«æ2
 	CString	m_port5;
 	CString	m_baud5;
 
-	CMSComm	m_Comm6;//com4 É¨Ãè2
+	CMSComm	m_Comm6;//com4 æ‰«æ2
 	CString	m_port6;
 	CString	m_baud6;
 
@@ -248,24 +249,24 @@ protected:
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 private:
-	int m_nBoardCount;  //Æ´°åÊı
-	BOOL m_bLastDate; //Ä³°åµÄ×îºóÒ»ÌõÊı¾İ
+	int m_nBoardCount;  //æ‹¼æ¿æ•°
+	BOOL m_bLastDate; //æŸæ¿çš„æœ€åä¸€æ¡æ•°æ®
 	BOOL m_bLastDate2; 
 	
-	//CFile m_config;  //²ÎÊıÅäÖÃÎÄ¼ş
+	//CFile m_config;  //å‚æ•°é…ç½®æ–‡ä»¶
 	//CStringArray m_arrStrErrCode;
-	CBrush m_brush;  //»­Ë¢
-	CFont m_font;   //×ÖÌå 
-	CFont m_SuccFont; //³É¹¦×ÖÌå
+	CBrush m_brush;  //ç”»åˆ·
+	CFont m_font;   //å­—ä½“ 
+	CFont m_SuccFont; //æˆåŠŸå­—ä½“
 	CPromptDlg m_dlgPrompt; 
 	CCfgDlg m_dlgConfig;
-	BOOL m_bSend;  //·¢ËÍ×´Ì¬±êÖ¾£¬TRUE: ·¢ËÍ
-	BOOL m_bSet;   //²ÎÊıÉèÖÃ±êÖ¾£¬TRUE: ²ÎÊıÉèÖÃÍêÕû
-	CDatabase m_db;   //Êı¾İ¿â
-	CString m_sCurrData;  //µ±Ç°°åÊı¾İ
-	BYTE m_nBoardNum;  //´ı¼ì²âµÄ°åºÅ
-	BYTE m_nBoardNum2;  //´ı¼ì²âµÄ°åºÅ
-	CString m_strBoardNum;  //´ı¼ì²âµÄ°åºÅ
+	BOOL m_bSend;  //å‘é€çŠ¶æ€æ ‡å¿—ï¼ŒTRUE: å‘é€
+	BOOL m_bSet;   //å‚æ•°è®¾ç½®æ ‡å¿—ï¼ŒTRUE: å‚æ•°è®¾ç½®å®Œæ•´
+	CDatabase m_db;   //æ•°æ®åº“
+	CString m_sCurrData;  //å½“å‰æ¿æ•°æ®
+	BYTE m_nBoardNum;  //å¾…æ£€æµ‹çš„æ¿å·
+	BYTE m_nBoardNum2;  //å¾…æ£€æµ‹çš„æ¿å·
+	CString m_strBoardNum;  //å¾…æ£€æµ‹çš„æ¿å·
 	BYTE	testId;
 	BYTE	testId2;
 	CString  m_7490Adc;
@@ -274,11 +275,11 @@ private:
 	CString  m_zhubanhao1;
 	CString  m_zhubanhao2;
 
-	BOOL m_bRcvSucc;      //½ÓÊÕ³É¹¦±êÖ¾£¬TRUE£º³É¹¦
-	CString m_sendData;   //·¢ËÍµÄ×ÜÊı¾İ
-	CString m_sendData2;   //·¢ËÍµÄ×ÜÊı¾İ °å¶ş
-	CString m_strSend;   //·¢ËÍµÄµ¥ÌõÊı¾İ
-	CString m_strSend2;   //·¢ËÍµÄµ¥ÌõÊı¾İ
+	BOOL m_bRcvSucc;      //æ¥æ”¶æˆåŠŸæ ‡å¿—ï¼ŒTRUEï¼šæˆåŠŸ
+	CString m_sendData;   //å‘é€çš„æ€»æ•°æ®
+	CString m_sendData2;   //å‘é€çš„æ€»æ•°æ® æ¿äºŒ
+	CString m_strSend;   //å‘é€çš„å•æ¡æ•°æ®
+	CString m_strSend2;   //å‘é€çš„å•æ¡æ•°æ®
 	//ly_add
 	CString voltage_top;
 	CString	voltage_bottom;
@@ -297,22 +298,22 @@ private:
 	int m_nStart2;
 	bool boardfailed;
 	bool boardfailed2;
-	int erroCount;   //Èİ´í´ÎÊı
+	int erroCount;   //å®¹é”™æ¬¡æ•°
 	int erroCount2; 
-	int erroFlag;	//³ö´í´¦Àí±êÖ¾£¬2£ºÊ×´Î·¢ÏÖ´íÎó£¬1£º³ö´íºóÒÑ¾­·¢ËÍÌáÆğÃüÁî£¬0£ºÒÑ¾­ÊÕµ½AAÖ¸Áî²¢·¢ËÍÁË²âÊÔÊı¾İ
-	int m_nErrPoint;  //³ö´íµã
-	int m_nErrPoint2;  //³ö´íµã
-	int m_nErrBoardNum; //³ö´í°åºÅ
+	int erroFlag;	//å‡ºé”™å¤„ç†æ ‡å¿—ï¼Œ2ï¼šé¦–æ¬¡å‘ç°é”™è¯¯ï¼Œ1ï¼šå‡ºé”™åå·²ç»å‘é€æèµ·å‘½ä»¤ï¼Œ0ï¼šå·²ç»æ”¶åˆ°AAæŒ‡ä»¤å¹¶å‘é€äº†æµ‹è¯•æ•°æ®
+	int m_nErrPoint;  //å‡ºé”™ç‚¹
+	int m_nErrPoint2;  //å‡ºé”™ç‚¹
+	int m_nErrBoardNum; //å‡ºé”™æ¿å·
 
-	///////////////////////mes½Ó¿Úº¯Êı///////////////////////
+	///////////////////////mesæ¥å£å‡½æ•°///////////////////////
 protected:
 
-	// Éú³ÉµÄÏûÏ¢Ó³Éäº¯Êı
+	// ç”Ÿæˆçš„æ¶ˆæ¯æ˜ å°„å‡½æ•°
 
 #ifdef USBSCAN
 	void parserADCCheckorSubmitXML(char* parserxml);
 	void parserADCGetInterfaceParameterXML(char* PostCode, char* parserxml);
-	BOOL GenTestDate(int MacInput);//MacInput²ÎÊıÔ¤ÖµÎª0»ò1.1´ú±íÊÇĞèÒª½«MACĞ´ÈëMES£¬0´ú±í·ñ
+	BOOL GenTestDate(int MacInput);//MacInputå‚æ•°é¢„å€¼ä¸º0æˆ–1.1ä»£è¡¨æ˜¯éœ€è¦å°†MACå†™å…¥MESï¼Œ0ä»£è¡¨å¦
 #endif
 
 
@@ -322,13 +323,13 @@ protected:
 	BOOL GenTestDate(int MacInput, CString TestResult, CString TestValue, int Board_No);
 
 public://dingyi add
-	CListCtrl m_list;// list controlµÄ¿Ø¼ş±äÁ¿
+	CListCtrl m_list;// list controlçš„æ§ä»¶å˜é‡
 	CImageList     m_Image;
-	CComboBox m_CCombox_Line;// Ñ¡ÔñÏßÌå
+	CComboBox m_CCombox_Line;// é€‰æ‹©çº¿ä½“
 
-	CComboBox m_CCombox_model;// »úĞÍ
+	CComboBox m_CCombox_model;// æœºå‹
 
-	CComboBox m_CCombox_wr;// Ñ¡Ôñ²Ù×÷¶¯×÷
+	CComboBox m_CCombox_wr;// é€‰æ‹©æ“ä½œåŠ¨ä½œ
 
 	CString m_strComm5;
 
@@ -347,48 +348,48 @@ public://dingyi add
 
 	CString sVersion_config;
 
-	CEdit m_userid;// ¹¤ºÅ
+	CEdit m_userid;// å·¥å·
 	
 
-	CStatic m_psdinfo;//´òÓ¡ÌáÊ¾ĞÅÏ¢µÄ¾²Ì¬ÎÄ±¾¿ò
-	CStatic m_psdinfo1;//ÓÒ°å´òÓ¡ÌáÊ¾ĞÅÏ¢µÄ¾²Ì¬ÎÄ±¾¿ò
+	CStatic m_psdinfo;//æ‰“å°æç¤ºä¿¡æ¯çš„é™æ€æ–‡æœ¬æ¡†
+	CStatic m_psdinfo1;//å³æ¿æ‰“å°æç¤ºä¿¡æ¯çš„é™æ€æ–‡æœ¬æ¡†
 
 
-	CEdit m_IntoEdit;// USBÉ¨ÃèÊäÈëµÄSN
+	CEdit m_IntoEdit;// USBæ‰«æè¾“å…¥çš„SN
 
-	int Order_Flag;//ÓÃÀ´±êÊ¶¶©µ¥ºÅÊÇµÚ¼¸´ÎÊäÈë
-	CString cstrHelp;//ÓÃÀ´°ïÖúÅĞ¶ÏÁ½´Î¶©µ¥ºÅÊÇ·ñÒ»ÖÂ
+	int Order_Flag;//ç”¨æ¥æ ‡è¯†è®¢å•å·æ˜¯ç¬¬å‡ æ¬¡è¾“å…¥
+	CString cstrHelp;//ç”¨æ¥å¸®åŠ©åˆ¤æ–­ä¸¤æ¬¡è®¢å•å·æ˜¯å¦ä¸€è‡´
 
-	CButton m_Button_in;// µã»÷½øÈë°´Å¥
+	CButton m_Button_in;// ç‚¹å‡»è¿›å…¥æŒ‰é’®
 
-//	CButton m_checkUsb;//USBÉ¨ÃèÇ¹
+//	CButton m_checkUsb;//USBæ‰«ææª
 	CString m_strUser;
 	CString m_strDeley;
 	CString mstr_showmsg;
 	CString mstr_showmsg1;
 #ifdef USBSCAN
-	CEdit m_Check_MAC1;// ¼ì²éSN
-	CEdit m_Check_MAC2;// ¼ì²éMACµØÖ·Ç°¼¸Î»µÄµÚ¶ş¸ö¶Ô»°¿ò
-	CEdit m_Check_CusSN; //¼ì²é¿Í»§SN
+	CEdit m_Check_MAC1;// æ£€æŸ¥SN
+	CEdit m_Check_MAC2;// æ£€æŸ¥MACåœ°å€å‰å‡ ä½çš„ç¬¬äºŒä¸ªå¯¹è¯æ¡†
+	CEdit m_Check_CusSN; //æ£€æŸ¥å®¢æˆ·SN
 #endif
-	CEdit m_SN_length;// SNµÄ³¤¶È-Êı¾İ³¤¶È-¼ì²éÉ¨ÃèµÄSNºÏ·¨ĞÔ
+	CEdit m_SN_length;// SNçš„é•¿åº¦-æ•°æ®é•¿åº¦-æ£€æŸ¥æ‰«æçš„SNåˆæ³•æ€§
 
-	CEdit m_public_data;// ¹«¹²Êı¾İ--¼ì²éSNÖĞ¶¼°üº¬µÄÒ»²¿·Ö
+	CEdit m_public_data;// å…¬å…±æ•°æ®--æ£€æŸ¥SNä¸­éƒ½åŒ…å«çš„ä¸€éƒ¨åˆ†
 
-	void CCOMMDlg::myDeleteDirectory(CString directory_path);//É¾³ıÒÑ´æÔÚµÄkeyÎÄ¼ş¼Ğ
-	BOOL CCOMMDlg::IsResultOK(bool result, int i);//ÅĞ¶ÏË«°åÊÇ·ñ¶¼OK
+	void CCOMMDlg::myDeleteDirectory(CString directory_path);//åˆ é™¤å·²å­˜åœ¨çš„keyæ–‡ä»¶å¤¹
+	BOOL CCOMMDlg::IsResultOK(bool result, int i);//åˆ¤æ–­åŒæ¿æ˜¯å¦éƒ½OK
 
 	////////////////////////////////////////////
-	UINT	m_uTimerPsd;           // ¼à¿ØÔ±¹¤¹¤ºÅºÍ¶©µ¥ºÅÊäÈëµÄ¶¨Ê±Æ÷
-	UINT	m_uTimerGetData;	   //Ò»¸ö¶¨Ê±Æ÷ÓÃÀ´¼ì²âUSBÉ¨ÃèÇ¹É¨Ãèµ½µÄÊı¾İ
-	INT SN_Handle();  //¶¨ÒåÒ»¸öº¯Êı¶ÔÉ¨Ãèµ½µÄSN½øĞĞ´¦ÀíÅĞ¶Ï£¬¸Ãº¯ÊıÓÃÓÚ¼à¿ØSNµÄ¶¨Ê±Æ÷ÖĞ
-	CString Old_SN;//ÓÃÀ´ÅĞ¶Ï´æ´¢É¨Ãèµ½µÄSN  ÅĞ¶ÏÊÇ·ñÊÇĞÂÉ¨Ãèµ½µÄSN
-	UINT	m_uTimerGetMAC;			//Ò»¸ö¶¨Ê±Æ÷ÓÃÀ´¼ì²â»ñÈ¡µçÊÓ»úMAC
-	INT MAC_Handle();//ÓÃÀ´ÔÚ¶¨Ê±Æ÷ÖĞ¶ÔMAC´¦Àí
-	INT MAC_SN_flag;//Ò»¸ö±ê¼Ç±êÖ¾×ÅMACºÍSNÖ»ÄÜÒ»¶ÔÒ»´¦Àí£¬·ÀÖ¹Ò»¸öMAC¶ÔÓ¦ÁËÁ½¸öSNµÄÇé¿ö³öÏÖ
+	UINT	m_uTimerPsd;           // ç›‘æ§å‘˜å·¥å·¥å·å’Œè®¢å•å·è¾“å…¥çš„å®šæ—¶å™¨
+	UINT	m_uTimerGetData;	   //ä¸€ä¸ªå®šæ—¶å™¨ç”¨æ¥æ£€æµ‹USBæ‰«ææªæ‰«æåˆ°çš„æ•°æ®
+	INT SN_Handle();  //å®šä¹‰ä¸€ä¸ªå‡½æ•°å¯¹æ‰«æåˆ°çš„SNè¿›è¡Œå¤„ç†åˆ¤æ–­ï¼Œè¯¥å‡½æ•°ç”¨äºç›‘æ§SNçš„å®šæ—¶å™¨ä¸­
+	CString Old_SN;//ç”¨æ¥åˆ¤æ–­å­˜å‚¨æ‰«æåˆ°çš„SN  åˆ¤æ–­æ˜¯å¦æ˜¯æ–°æ‰«æåˆ°çš„SN
+	UINT	m_uTimerGetMAC;			//ä¸€ä¸ªå®šæ—¶å™¨ç”¨æ¥æ£€æµ‹è·å–ç”µè§†æœºMAC
+	INT MAC_Handle();//ç”¨æ¥åœ¨å®šæ—¶å™¨ä¸­å¯¹MACå¤„ç†
+	INT MAC_SN_flag;//ä¸€ä¸ªæ ‡è®°æ ‡å¿—ç€MACå’ŒSNåªèƒ½ä¸€å¯¹ä¸€å¤„ç†ï¼Œé˜²æ­¢ä¸€ä¸ªMACå¯¹åº”äº†ä¸¤ä¸ªSNçš„æƒ…å†µå‡ºç°
 	CString MAC1;
 	CString MAC2;
-	int number;//Í³¼ÆÓĞ¶àÉÙ³É¹¦Ğ´ÈëMES£¬²¢ÏÔÊ¾
+	int number;//ç»Ÿè®¡æœ‰å¤šå°‘æˆåŠŸå†™å…¥MESï¼Œå¹¶æ˜¾ç¤º
 	int numberTestItems;
 	int numberTestItemsOK;
 	UINT intSNLen,intMACLen,intCusSNLen;
@@ -396,7 +397,7 @@ public://dingyi add
 #ifdef USBSCAN	
 	CString m_strSNData;
 #endif
-	CString	m_strSNDataLength;//sn³¤¶ÈÏŞ¶¨
+	CString	m_strSNDataLength;//sné•¿åº¦é™å®š
 	CString m_strMACData, m_strDEVKEYData, m_strCusSNData;
 	CString m_strSNData1,m_strMACData1,m_strDEVKEYData1,m_strCusSNData1;
 	CWinThread *myThread;
@@ -408,13 +409,13 @@ public://dingyi add
 	UINT ControlID_Flag1;
 	CFont m_ftCtrl;
 	CFont m_ftCtrl1;
-//	CString m_strConfigFile; //ÅäÖÃºÍ´òÓ¡ÎÄ¼ş
+//	CString m_strConfigFile; //é…ç½®å’Œæ‰“å°æ–‡ä»¶
 	
-	UINT n_StartData;// ×Ö·û´®ËÑË÷ÆğÊ¼Î»ÖÃ
-	CString m_strReTest;//½Å±¾ÎÄ¼şÊı¾İ
+	UINT n_StartData;// å­—ç¬¦ä¸²æœç´¢èµ·å§‹ä½ç½®
+	CString m_strReTest;//è„šæœ¬æ–‡ä»¶æ•°æ®
 	BYTE n_KeyNum;
 	BYTE n_GetKeyNum;
-	UINT n_ReTest;// ×Ö·û´®ËÑË÷ÆğÊ¼Î»ÖÃ
+	UINT n_ReTest;// å­—ç¬¦ä¸²æœç´¢èµ·å§‹ä½ç½®
 
 	CString m_CutData;
 	CString m_CutData1;
@@ -433,7 +434,7 @@ public:
 	int iKeyNum = 0;
 	int iKeyMax = 999;
 
-	CString m_strConfigFile; //ÅäÖÃÎÄ¼ş
+	CString m_strConfigFile; //é…ç½®æ–‡ä»¶
 	CString m_strConfigFile14;
 
 	BOOL bBurnKEY_LOCAL = FALSE;
@@ -458,9 +459,9 @@ public:
 	BOOL IsSingleBurn = FALSE;
 	BOOL IsBurnMac1=FALSE;
 	BOOL boolIsSingleBurn = FALSE;
-	CString CCOMMDlg::ReadHdcp22Data(CString KeyFilePath_Name, CString board);//ĞÂÔö22key
-	CString CCOMMDlg::ReadHdcp22Data_Local(CString KeyFilePath_Name, CString board);//ĞÂÔö22key
-	CString CCOMMDlg::ReadHdcp14Data_Local(CString KeyFilePath_Name, CString board);//ĞÂÔö22key
+	CString CCOMMDlg::ReadHdcp22Data(CString KeyFilePath_Name, CString board);//æ–°å¢22key
+	CString CCOMMDlg::ReadHdcp22Data_Local(CString KeyFilePath_Name, CString board);//æ–°å¢22key
+	CString CCOMMDlg::ReadHdcp14Data_Local(CString KeyFilePath_Name, CString board);//æ–°å¢22key
 	CString CCOMMDlg::ReadHdcp14Data(CString KeyFilePath_Name, CString board);
 
 	BOOL CCOMMDlg::CheckMonitorAdapterSingle();
@@ -470,11 +471,11 @@ public:
 	CString strNum2;
 	BOOL IsRightFirstConnect;
 	CString strMarker;
-//////////////////////////MES½»»¥º¯Êı////////////////////
+//////////////////////////MESäº¤äº’å‡½æ•°////////////////////
 #ifdef USBSCAN
 	afx_msg BOOL ADCCheckLotSN(char* PostCode, char* LotSN, char* FieldName, char* UserParameterA);
 	afx_msg BOOL ADCGetInterfaceParameter(char* PostCode, char* LotSN, char* FieldName);
-	afx_msg BOOL ADCSubmitTestData(char* PostCode, char* LotSN, char* FieldName, int MacInput);//MacInput±íÊ¾ÊÇ·ñĞèÒª½«MACĞ´ÈëMES
+	afx_msg BOOL ADCSubmitTestData(char* PostCode, char* LotSN, char* FieldName, int MacInput);//MacInputè¡¨ç¤ºæ˜¯å¦éœ€è¦å°†MACå†™å…¥MES
 #endif
 	afx_msg BOOL CCOMMDlg::ADCCheckLotSN(char* PostCode, char* LotSN, char* FieldName, char* UserParameterA, int Board_No);
 	afx_msg BOOL CCOMMDlg::ADCGetInterfaceParameter(char* PostCode, char* LotSN, char* FieldName, int Board_No);
@@ -496,8 +497,8 @@ public:
 //	void CCOMMDlg::StartBurn();
 //	void CCOMMDlg::StartBurn1();
 
-	//	CStatic m_time;// ÏÔÊ¾ÅÜÃë£¬±íÊ¾Èí¼şÔÚÔËĞĞÖĞ
-///////////////////ÉÕSN/MACº¯Êı//////////////////////
+	//	CStatic m_time;// æ˜¾ç¤ºè·‘ç§’ï¼Œè¡¨ç¤ºè½¯ä»¶åœ¨è¿è¡Œä¸­
+///////////////////çƒ§SN/MACå‡½æ•°//////////////////////
 	afx_msg void OnBnClickedButtonStop();
 	afx_msg void OnBnClickedButtonReset();
 #ifdef USBSCAN
@@ -510,8 +511,8 @@ public:
 	afx_msg void OnSize(UINT nType, int cx, int cy);
 	afx_msg void OnClickedButtonBurn();
 	void CCOMMDlg::selectmode();
-	BOOL ADCGetKeyA(CString sendSN,CString strgetkey,CString strpid);//ÏòmesË÷È¡key
-	BOOL ADCGetKeyB(CString sendSN, CString strgetkey, CString strpid);//ÏòmesË÷È¡key
+	BOOL ADCGetKeyA(CString sendSN,CString strgetkey,CString strpid);//å‘mesç´¢å–key
+	BOOL ADCGetKeyB(CString sendSN, CString strgetkey, CString strpid);//å‘mesç´¢å–key
 	CString NetflixComandExplain(CString getstr);
 
 	UINT	m_uTimer_RUN;
@@ -551,10 +552,10 @@ public:
 	void CCOMMDlg::WriteGetkey1(CString keymsg, CString strGetkey);
 	FILE *CCOMMDlg::OpenKeyFile(CString FilePath);
 	//void CCOMMDlg::GetHostAddress(CString &strIPAddr);
-	CString m_strLocalIP; //±¾»ú¼ÆËã»úIP
-	CString m_strLocalName; //±¾»ú¼ÆËã»úÃû
-	CString m_strLocalIP1; //±¾»ú¼ÆËã»úIP
-	int GetLocalHostIPName(CString &sLocalName, CString &sIpAddress,CString &sIpAddress1); //»ñÈ¡±¾»úÃû³ÆIP
+	CString m_strLocalIP; //æœ¬æœºè®¡ç®—æœºIP
+	CString m_strLocalName; //æœ¬æœºè®¡ç®—æœºå
+	CString m_strLocalIP1; //æœ¬æœºè®¡ç®—æœºIP
+	int GetLocalHostIPName(CString &sLocalName, CString &sIpAddress,CString &sIpAddress1); //è·å–æœ¬æœºåç§°IP
 	
 	CString m_Show_Comfig_Data;
 	POINT old;
@@ -578,7 +579,7 @@ public:
 	afx_msg void OnBnClickedButtonKeyfile();
 	afx_msg void OnBnClickedCheckKeytype();
 
-	void CCOMMDlg::PrintLog(CString cstrMessage, BOOL bLeft);//´òÓ¡ÈÕÖ¾
+	void CCOMMDlg::PrintLog(CString cstrMessage, BOOL bLeft);//æ‰“å°æ—¥å¿—
 };
 
 
@@ -591,8 +592,8 @@ public:
 	CString data;
 	CString _max; //voltage maximum value 
 	CString _min; //voltage minmun value
-	int testType;//´æÈëÃ¿Ò»Ïî²âÊÔÖµµÄÀàĞÍ Ä¬ÈÏ0£ºÊµ¼ÊµçÑ¹£¬ÉèÎª 1£ºOK/NG¡£
-	int voltageRange;//µçÑ¹²âÊÔÊÇ·ñĞèÒª·¶Î§  Ä¬ÈÏ0(no need)£¬ ĞèÒªµçÑ¹·¶Î§Ê±ÉèÎª 1.
+	int testType;//å­˜å…¥æ¯ä¸€é¡¹æµ‹è¯•å€¼çš„ç±»å‹ é»˜è®¤0ï¼šå®é™…ç”µå‹ï¼Œè®¾ä¸º 1ï¼šOK/NGã€‚
+	int voltageRange;//ç”µå‹æµ‹è¯•æ˜¯å¦éœ€è¦èŒƒå›´  é»˜è®¤0(no need)ï¼Œ éœ€è¦ç”µå‹èŒƒå›´æ—¶è®¾ä¸º 1.
 	Item():name(""),data(""),_max(""),_min(""),testType(0),voltageRange(0){}
 	void clear(){
 		name = "";
@@ -668,12 +669,12 @@ public:
 
 
 	  void	ReadVoltageRangeToBuf(CString columnName,CString & voltage,int inOrout=0)
-		  //inOrout =0 £¨¶ÁÈëµ½buf£¬´ÓÊı¾İ¿â»òUIµÄÖµ£©inOrout =1 Ê±bufµÄÖµ¸øUI
+		  //inOrout =0 ï¼ˆè¯»å…¥åˆ°bufï¼Œä»æ•°æ®åº“æˆ–UIçš„å€¼ï¼‰inOrout =1 æ—¶bufçš„å€¼ç»™UI
 	  {
 		  vector<Item>::iterator iter;
 		  for(iter = Items.begin();iter != Items.end();iter++)
 		  {
-			 if(iter->voltageRange == 1)//ĞèÒª±£´æµçÑ¹·¶Î§µÄ
+			 if(iter->voltageRange == 1)//éœ€è¦ä¿å­˜ç”µå‹èŒƒå›´çš„
 			 {
 				 if(inOrout == 0)
 				 {	 
@@ -906,7 +907,7 @@ public:
 	  void InitatItems()
 	  {
 		  Item item;
-		  // ¶ÔÓ¦Êı¾İ¿âµÄÁĞ Êı¾İ¿âÕâÀï´´½¨ ×¢£ºÖ»ÄÜÔö¼Ó£¬²»ÄÜ¼õÉÙ£¨¼õÉÙ»áÓ°ÏìÒÔ´´½¨±íµ¥µÄ²Ù×÷,Ò²»áÊ§°Ü£©
+		  // å¯¹åº”æ•°æ®åº“çš„åˆ— æ•°æ®åº“è¿™é‡Œåˆ›å»º æ³¨ï¼šåªèƒ½å¢åŠ ï¼Œä¸èƒ½å‡å°‘ï¼ˆå‡å°‘ä¼šå½±å“ä»¥åˆ›å»ºè¡¨å•çš„æ“ä½œ,ä¹Ÿä¼šå¤±è´¥ï¼‰
 		  item.name = "gongdanhao";             
 		  Items.push_back(item);
 		  item.clear();
@@ -1083,19 +1084,19 @@ public:
           Items.push_back(item);
 		  item.clear();
           item.name = "hdmit_out";
-		  item.testType = 1;//Ğ´ok/NG
+		  item.testType = 1;//å†™ok/NG
           Items.push_back(item);
 		  item.clear();
           item.name = "cvbs_out";
-		  item.testType = 1;//Ğ´ok/NG
+		  item.testType = 1;//å†™ok/NG
    		  Items.push_back(item);
 		  item.clear();
 		  item.name = "rgb_out";
-		  item.testType = 1;//Ğ´ok/NG
+		  item.testType = 1;//å†™ok/NG
    		  Items.push_back(item);
 		  item.clear();
   		  item.name = "ypbpr_out";
-		  item.testType = 1;//Ğ´ok/NG
+		  item.testType = 1;//å†™ok/NG
 		  Items.push_back(item);
 		  item.clear();
 		  item.name = "lnb_22khz";
