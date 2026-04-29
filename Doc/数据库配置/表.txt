@@ -1,0 +1,21 @@
+数据源名
+odbctest
+
+数据库名
+test
+
+//表名
+//test_record
+
+//表字段
+//(ban, zujian,gongdan,laxian,ceshigong,bianhao,shijian,guzhanghao)
+
+数据源用户、密码
+user: root
+pw:   36925812
+
+表字段对照
+gongdan		工单
+zujian		组件
+laxian		拉别
+ceshigong	工装

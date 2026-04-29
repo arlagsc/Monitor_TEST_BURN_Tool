@@ -1,0 +1,14 @@
+<TestData>
+<Data>
+<TestResult>FAIL</TestResult>
+<TestItem>MotherboardTest</TestItem>
+<TestTime/>
+<TestValue>BURN:NG
+</TestValue>
+</Data>
+<Write>
+<ATV>0</ATV>
+<WriteResult>BURNKEY=NG,</WriteResult>
+<WriteData/>
+</Write>
+</TestData>
